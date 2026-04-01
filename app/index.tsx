@@ -7,8 +7,12 @@ import styles from "../style";
 
 export default function Index() {
   const [employees, setEmployees] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(true);
+
+  const highEarner = employees.filter(
+    (emp) => Number(emp.employee_salary) > 50000,
+  );
 
   const loadData = async () => {
     setLoading(true);
@@ -47,9 +51,9 @@ export default function Index() {
         <View style={styles.bodyContainer}>
           <Text style={styles.loadingText}>Error fetching data.</Text>
         </View>
-      ) : employees.length > 0 ? (
+      ) : highEarner.length > 0 ? (
         <FlatList
-          data={employees}
+          data={highEarner}
           keyExtractor={(item) => item.id.toString()}
           renderItem={({ item }) => (
             <View
