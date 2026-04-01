@@ -1,27 +1,30 @@
 import React from "react";
-import { Text, TouchableOpacity } from "react-native";
+import { ActivityIndicator, Text, TouchableOpacity } from "react-native";
 import styles from "../style";
 
 interface ReloadButtonProps {
   label?: string;
+  onPress?: () => void;
+  isLoading?: boolean;
 }
 
-const ReloadButton = ({ label = "Reload" }: ReloadButtonProps) => {
-  const [refreshing, setRefreshing] = React.useState(false);
-  const onRefresh = () =>
-    React.useCallback(() => {
-      setRefreshing(true);
-      setTimeout(() => {
-        setRefreshing(false);
-      }, 2000);
-    }, []);
+const ReloadButton = ({
+  label = "Reload",
+  onPress,
+  isLoading,
+}: ReloadButtonProps) => {
   return (
     <TouchableOpacity
       style={styles.buttonStyle}
       accessibilityRole="button"
-      onPress={onRefresh}
+      onPress={onPress}
+      disabled={isLoading}
     >
-      <Text style={styles.buttonText}>{label}</Text>
+      {isLoading ? (
+        <ActivityIndicator color="#fff" />
+      ) : (
+        <Text style={styles.buttonText}>{label}</Text>
+      )}
     </TouchableOpacity>
   );
 };

@@ -11,6 +11,11 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     padding: 16,
   },
+  reloadButtonContainer: {
+    // flex: 1,
+    alignItems: "flex-end",
+    marginLeft: 20,
+  },
   headerText: {
     fontSize: 24,
     fontWeight: "bold",
