@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { Text, View } from "react-native";
+import { ActivityIndicator, FlatList, Text, View } from "react-native";
+import ReloadButton from "../components/customButton";
 import styles from "../style";
 import { ApiResponse, Employee } from "../type";
 
@@ -31,21 +32,32 @@ export default function Index() {
     <View style={styles.container}>
       <View style={styles.headerContainer}>
         <Text style={styles.headerText}>Employee List</Text>
+        <ReloadButton label="Refresh" />
       </View>
-
-      {/* {loading && <Text>Loading...</Text>}
-      {error && <Text>Error fetching data.</Text>}
-      {!loading && !error && (
-        <ScrollView>
-          {employees.map((employee) => (
-            <View key={employee.id}>
-              <Text>{employee.employee_name}</Text>
+      {loading ? (
+        <View style={styles.bodyContainer}>
+          <ActivityIndicator size="large" color="#2a623d" />
+          <Text style={styles.loadingText}>Loading...</Text>
+        </View>
+      ) : error ? (
+        <View style={styles.bodyContainer}>
+          <Text style={styles.loadingText}>Error fetching data.</Text>
+        </View>
+      ) : (
+        <FlatList
+          data={employees}
+          keyExtractor={(employee) => employee.id.toString()}
+          renderItem={({ item: employee }) => (
+            <View style={{ marginBottom: 16 }}>
+              <Text style={{ fontSize: 18, fontWeight: "bold" }}>
+                {employee.employee_name}
+              </Text>
               <Text>Age: {employee.employee_age}</Text>
               <Text>Salary: ${employee.employee_salary}</Text>
             </View>
-          ))}
-        </ScrollView>
-      )} */}
+          )}
+        />
+      )}
     </View>
   );
 }

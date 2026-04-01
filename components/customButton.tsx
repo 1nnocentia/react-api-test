@@ -1,19 +1,29 @@
 import React from "react";
-import { Text, TouchableOpacity, TouchableOpacityProps } from "react-native";
+import { Text, TouchableOpacity } from "react-native";
 import styles from "../style";
 
-interface ButtonProps extends TouchableOpacityProps {
-  title: string;
+interface ReloadButtonProps {
+  label?: string;
 }
 
-export default function CustomButton({ title, style, ...props }: ButtonProps) {
+const ReloadButton = ({ label = "Reload" }: ReloadButtonProps) => {
+  const [refreshing, setRefreshing] = React.useState(false);
+  const onRefresh = () =>
+    React.useCallback(() => {
+      setRefreshing(true);
+      setTimeout(() => {
+        setRefreshing(false);
+      }, 2000);
+    }, []);
   return (
     <TouchableOpacity
-      style={[styles.buttonStyle, style]}
+      style={styles.buttonStyle}
       accessibilityRole="button"
-      {...props}
+      onPress={onRefresh}
     >
-      <Text style={styles.buttonText}>{title}</Text>
+      <Text style={styles.buttonText}>{label}</Text>
     </TouchableOpacity>
   );
-}
+};
+
+export default ReloadButton;

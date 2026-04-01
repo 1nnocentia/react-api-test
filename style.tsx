@@ -16,6 +16,13 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
     color: "#2a623d",
   },
+  bodyContainer: {
+    flex: 1,
+  },
+  loadingText: {
+    fontSize: 1,
+    color: "gray",
+  },
   buttonStyle: {
     backgroundColor: "#2a623d",
     padding: 12,
