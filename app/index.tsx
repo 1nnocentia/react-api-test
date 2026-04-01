@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ScrollView, Text, View } from "react-native";
+import { Text, View } from "react-native";
 import styles from "../style";
 import { ApiResponse, Employee } from "../type";
 
@@ -29,9 +29,23 @@ export default function Index() {
 
   return (
     <View style={styles.container}>
-      <ScrollView>
-        <Text>Edit app/index.tsx to edit this screen.</Text>
-      </ScrollView>
+      <View style={styles.headerContainer}>
+        <Text style={styles.headerText}>Employee List</Text>
+      </View>
+
+      {/* {loading && <Text>Loading...</Text>}
+      {error && <Text>Error fetching data.</Text>}
+      {!loading && !error && (
+        <ScrollView>
+          {employees.map((employee) => (
+            <View key={employee.id}>
+              <Text>{employee.employee_name}</Text>
+              <Text>Age: {employee.employee_age}</Text>
+              <Text>Salary: ${employee.employee_salary}</Text>
+            </View>
+          ))}
+        </ScrollView>
+      )} */}
     </View>
   );
 }

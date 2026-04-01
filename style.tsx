@@ -2,15 +2,19 @@ import { StyleSheet } from "react-native";
 
 const styles = StyleSheet.create({
   container: {
+    marginTop: 30,
     flex: 1,
   },
   headerContainer: {
     flexDirection: "row",
     alignItems: "center",
+    justifyContent: "center",
+    padding: 16,
   },
   headerText: {
     fontSize: 24,
     fontWeight: "bold",
+    color: "#2a623d",
   },
   buttonStyle: {
     backgroundColor: "#2a623d",
