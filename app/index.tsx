@@ -11,7 +11,7 @@ export default function Index() {
   const [error, setError] = useState(false);
 
   const highEarner = employees.filter(
-    (emp) => Number(emp.employee_salary) > 50000,
+    (emp) => Number(emp.employee_salary) > 500000,
   );
 
   const loadData = async () => {
