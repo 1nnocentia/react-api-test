@@ -33,7 +33,7 @@ export default function Index() {
         <View style={styles.reloadButtonContainer}>
           <ReloadButton
             label="Refresh"
-            onPress={fetchEmployees}
+            onPress={loadData}
             isLoading={loading}
           />
         </View>
