@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Text, View } from "react-native";
+import { ScrollView, Text, View } from "react-native";
 import styles from "../style";
 import { ApiResponse, Employee } from "../type";
 
@@ -29,7 +29,9 @@ export default function Index() {
 
   return (
     <View style={styles.container}>
-      <Text>Edit app/index.tsx to edit this screen.</Text>
+      <ScrollView>
+        <Text>Edit app/index.tsx to edit this screen.</Text>
+      </ScrollView>
     </View>
   );
 }
