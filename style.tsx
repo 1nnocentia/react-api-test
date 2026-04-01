@@ -23,10 +23,14 @@ const styles = StyleSheet.create({
   },
   bodyContainer: {
     flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
   },
   loadingText: {
-    fontSize: 1,
+    fontSize: 16,
     color: "gray",
+    textAlign: "center",
+    marginTop: 12,
   },
   buttonStyle: {
     backgroundColor: "#2a623d",
