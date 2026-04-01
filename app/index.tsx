@@ -63,10 +63,16 @@ export default function Index() {
               ]}
             >
               <Text style={styles.cardTextHeader}>{item.employee_name}</Text>
-              <Text style={styles.cardText}>Age: {item.employee_age}</Text>
-              <Text style={styles.cardValueText}>
-                Salary: ${item.employee_salary}
-              </Text>
+              <View style={styles.cardTextContainer}>
+                <Text style={styles.cardText}>Age: </Text>
+                <Text style={styles.cardValueText}>{item.employee_age}</Text>
+              </View>
+              <View style={styles.cardTextContainer}>
+                <Text style={styles.cardText}>Salary: </Text>
+                <Text style={styles.cardValueText}>
+                  ${item.employee_salary}
+                </Text>
+              </View>
             </View>
           )}
         />

@@ -44,6 +44,12 @@ const styles = StyleSheet.create({
   },
   card: {
     marginHorizontal: 16,
+    marginVertical: 8,
+    padding: 8,
+    borderRadius: 8,
+  },
+  cardTextContainer: {
+    flexDirection: "row",
   },
   cardTextHeader: {
     fontSize: 18,

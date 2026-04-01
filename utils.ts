@@ -1,12 +1,12 @@
 export const getAgeGroupColor = (age: number): string => {
   if (age >= 50) {
-    return "green";
+    return "#32a852";
   }
   if (age >= 40) {
-    return "yellow";
+    return "#f9c922";
   }
   if (age >= 30) {
-    return "blue";
+    return "#3b60c4";
   }
-  return "red";
+  return "#c92920";
 };
