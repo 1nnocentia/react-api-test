@@ -7,8 +7,8 @@ import styles from "../style";
 
 export default function Index() {
   const [employees, setEmployees] = useState<any[]>([]);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(true);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
 
   const highEarner = employees.filter(
     (emp) => Number(emp.employee_salary) > 50000,
@@ -20,7 +20,7 @@ export default function Index() {
       const data = await fetchEmployees();
       setEmployees(data);
     } catch (error) {
-      setError(true);
+      setError(false);
     } finally {
       setLoading(false);
     }
