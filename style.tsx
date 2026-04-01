@@ -38,6 +38,20 @@ const styles = StyleSheet.create({
     color: "#fff",
     textAlign: "center",
   },
+  card: {
+    marginHorizontal: 16,
+  },
+  cardTextHeader: {
+    fontSize: 18,
+    fontWeight: "bold",
+  },
+  cardText: {
+    fontSize: 16,
+    fontWeight: "bold",
+  },
+  cardValueText: {
+    fontSize: 16,
+  },
   filterButton: {
     // backgroundColor: "#007AFF",
   },

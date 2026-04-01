@@ -1,3 +1,4 @@
+import { getAgeGroupColor } from "@/utils";
 import { useEffect, useState } from "react";
 import { ActivityIndicator, FlatList, Text, View } from "react-native";
 import ReloadButton from "../components/customButton";
@@ -50,13 +51,18 @@ export default function Index() {
         <FlatList
           data={employees}
           keyExtractor={(item) => item.id.toString()}
-          renderItem={({ item: employee }) => (
-            <View style={{ marginBottom: 16 }}>
-              <Text style={{ fontSize: 18, fontWeight: "bold" }}>
-                {employee.employee_name}
+          renderItem={({ item }) => (
+            <View
+              style={[
+                styles.card,
+                { backgroundColor: getAgeGroupColor(item.employee_age) },
+              ]}
+            >
+              <Text style={styles.cardTextHeader}>{item.employee_name}</Text>
+              <Text style={styles.cardText}>Age: {item.employee_age}</Text>
+              <Text style={styles.cardValueText}>
+                Salary: ${item.employee_salary}
               </Text>
-              <Text>Age: {employee.employee_age}</Text>
-              <Text>Salary: ${employee.employee_salary}</Text>
             </View>
           )}
         />
